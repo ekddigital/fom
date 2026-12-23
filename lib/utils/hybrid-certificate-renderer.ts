@@ -1,3 +1,4 @@
+import { escapeHtml } from "@/lib/security/escape-html";
 /**
  * Hybrid Certificate Renderer
  * Combines template data with actual website assets for pixel-perfect rendering
@@ -241,10 +242,13 @@ export class HybridCertificateRenderer {
    * Uses consistent ultra-scannable QR codes for all formats (DRY principle)
    */
   private async processElements(): Promise<TemplateElement[]> {
-    const recipientName =
-      `${this.certificate.recipientFirstName} ${this.certificate.recipientLastName}`.trim();
+    const recipientName = escapeHtml(
+      `${this.certificate.recipientFirstName} ${this.certificate.recipientLastName}`.trim(),
+    );
     const issueDate = new Date(this.certificate.issueDate).toLocaleDateString();
-    const issuerName = this.certificate.authorizingOfficial || "Hetawk"; // Use provided authorizing official or default
+    const issuerName = escapeHtml(
+      this.certificate.authorizingOfficial || "Hetawk",
+    );
 
     const processedElements: TemplateElement[] = [];
 

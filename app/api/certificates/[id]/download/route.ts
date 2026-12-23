@@ -1,3 +1,4 @@
+import { canReadCertificate } from "@/lib/security/certificate-access";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { authOptions } from "@/lib/auth";
@@ -150,6 +151,10 @@ export async function GET(
         { error: "Certificate not found" },
         { status: 404 },
       );
+    }
+
+    if (!canReadCertificate(session.user, certificate)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     // Check if certificate is stored in EKD Assets

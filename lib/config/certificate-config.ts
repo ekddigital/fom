@@ -34,8 +34,6 @@ export const PUPPETEER_CONFIG = {
     "--disable-setuid-sandbox",
     "--disable-dev-shm-usage",
     "--disable-gpu",
-    "--disable-web-security",
-    "--allow-running-insecure-content",
     "--disable-features=VizDisplayCompositor",
     "--disable-accelerated-2d-canvas",
     "--no-first-run",

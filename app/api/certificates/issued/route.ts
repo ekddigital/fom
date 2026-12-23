@@ -1,3 +1,4 @@
+import { isCertificateStaff } from "@/lib/security/certificate-access";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { authOptions } from "@/lib/auth";
@@ -9,6 +10,10 @@ export async function GET(request: NextRequest) {
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (!isCertificateStaff(session.user.role)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     await dbCertificateService.ensureJicfWeddingRecord();

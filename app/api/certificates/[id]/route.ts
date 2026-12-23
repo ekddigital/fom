@@ -1,3 +1,4 @@
+import { canReadCertificate, isCertificateAdmin } from "@/lib/security/certificate-access";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { authOptions } from "@/lib/auth";
@@ -47,6 +48,10 @@ export async function GET(
       );
     }
 
+    if (!canReadCertificate(session.user, certificate)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     console.log("Certificate found:", {
       id: certificate.id,
       templateName: certificate.template?.name,
@@ -94,6 +99,10 @@ export async function DELETE(
     const session = await getServerSession(authOptions);
     if (!session || !session.user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (!isCertificateAdmin(session.user.role)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const { id: certificateId } = await params;

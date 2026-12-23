@@ -8,8 +8,12 @@ import crypto from "crypto";
 // Security configuration
 export const SECURITY_CONFIG = {
   // Secret key for digital signatures (should be in environment variables)
-  SECRET_KEY:
-    process.env.CERTIFICATE_SECRET_KEY || "fallback-key-change-in-production",
+  // No fallback: a default in a public repository would let anyone sign certificates.
+  get SECRET_KEY(): string {
+    const secret = process.env.CERTIFICATE_SECRET_KEY;
+    if (!secret) throw new Error("CERTIFICATE_SECRET_KEY is not set");
+    return secret;
+  },
 
   // Hash algorithm for signatures
   HASH_ALGORITHM: "sha256",
