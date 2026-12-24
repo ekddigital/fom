@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+![Fishers of Men website home page screenshot](docs/screenshot.jpg)
+
 ## Getting Started
 
 If `npm i` fails in Puppeteer’s postinstall (`chrome-headless-shell` zip error), skip the browser download. Certificate PDF rendering needs Chrome at **runtime**, not for `next build`:
