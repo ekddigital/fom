@@ -69,10 +69,10 @@ export default function AdminUsersPage() {
   const [roleFilter, setRoleFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
 
-  const loadUsers = async () => {
+  const loadUsers = async (page = pagination.page) => {
     try {
       const data = await getUsers({
-        page: pagination.page,
+        page,
         limit: pagination.limit,
         search: searchQuery,
         role: roleFilter === "all" ? "" : roleFilter,
@@ -92,14 +92,14 @@ export default function AdminUsersPage() {
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      loadUsers();
+      // A new search or filter starts again from the first page.
+      loadUsers(1);
     }, 500);
     return () => clearTimeout(timeoutId);
   }, [searchQuery, roleFilter, statusFilter]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handlePageChange = (newPage: number) => {
-    setPagination((prev) => ({ ...prev, page: newPage }));
-    loadUsers();
+    loadUsers(newPage);
   };
 
   const handleUpdateUserRole = async (userId: string, newRole: UserRole) => {
@@ -247,7 +247,7 @@ export default function AdminUsersPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" onClick={loadUsers} disabled={loading}>
+          <Button variant="outline" onClick={() => loadUsers()} disabled={loading}>
             <RefreshCw
               className={`h-4 w-4 mr-2 ${loading ? "animate-spin" : ""}`}
             />
